@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{项目名}_硬件审查报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6; color: #333; background: #f5f7fa; padding: 20px;
+        }
+        .container {
+            max-width: 1200px; margin: 0 auto; background: #fff;
+            border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 40px;
+        }
+        h1 {
+            color: #1a73e8; font-size: 28px; margin-bottom: 30px;
+            padding-bottom: 15px; border-bottom: 3px solid #1a73e8;
+        }
+        h2 {
+            color: #2c3e50; font-size: 22px; margin: 30px 0 15px;
+            padding-bottom: 10px; border-bottom: 2px solid #e8eaed;
+        }
+        h3 { color: #34495e; font-size: 18px; margin: 25px 0 12px; }
+        h4 { color: #555; font-size: 16px; margin: 20px 0 10px; }
+        table {
+            width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;
+        }
+        th {
+            background: #1a73e8; color: #fff; padding: 12px 10px;
+            text-align: left; font-weight: 600;
+        }
+        td {
+            padding: 10px; border-bottom: 1px solid #e8eaed; vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f8f9fa; }
+        tr:hover { background: #e8f4fd; }
+        .status-pass { color: #0f9d58; font-weight: 600; }
+        .status-fail { color: #ea4335; font-weight: 600; }
+        .status-confirm { color: #f9ab00; font-weight: 600; }
+        .status-na { color: #9aa0a6; font-weight: 600; }
+        .warning-box {
+            background: #fff3e0; border-left: 4px solid #f9ab00;
+            padding: 15px 20px; margin: 15px 0; border-radius: 0 4px 4px 0;
+        }
+        .success-box {
+            background: #e8f5e9; border-left: 4px solid #0f9d58;
+            padding: 15px 20px; margin: 15px 0; border-radius: 0 4px 4px 0;
+        }
+        .info-box {
+            background: #e3f2fd; border-left: 4px solid #1a73e8;
+            padding: 15px 20px; margin: 15px 0; border-radius: 0 4px 4px 0;
+        }
+        blockquote {
+            background: #f8f9fa; border-left: 4px solid #9aa0a6;
+            padding: 10px 20px; margin: 15px 0; color: #555;
+        }
+        .summary-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .summary-card {
+            background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center;
+        }
+        .summary-card .number { font-size: 36px; font-weight: 700; color: #1a73e8; }
+        .summary-card .label { color: #666; margin-top: 5px; }
+        .section-divider {
+            height: 2px; background: linear-gradient(90deg, #1a73e8, transparent); margin: 30px 0;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{项目名}_硬件审查报告</h1>
+
+        <h2>1. 审查概述</h2>
+        <table>
+            <tr><td style="width:150px"><strong>项目名称</strong></td><td>{项目名}</td></tr>
+            <tr><td><strong>芯片型号</strong></td><td>{芯片型号}</td></tr>
+            <tr><td><strong>封装</strong></td><td>{封装}</td></tr>
+            <tr><td><strong>审查日期</strong></td><td>{日期}</td></tr>
+            <tr><td><strong>依据文档</strong></td><td>{依据文档}</td></tr>
+            <tr><td><strong>审查状态</strong></td><td>{审查状态}</td></tr>
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>2. 引脚复用审查结果</h2>
+
+        <h3>2.1 统计</h3>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="number">{总验证引脚数}</div>
+                <div class="label">总验证引脚数</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">{精确匹配数}</div>
+                <div class="label">精确匹配</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">{GPIO匹配数}</div>
+                <div class="label">GPIO匹配</div>
+            </div>
+            <div class="summary-card">
+                <div class="number" style="color:#0f9d58">{不匹配数}</div>
+                <div class="label">不匹配</div>
+            </div>
+        </div>
+
+        <h3>2.2 不匹配项详情</h3>
+        <blockquote>仅列出验证结果为"不匹配"的引脚，精确匹配和GPIO匹配的引脚不在此列出。如无不匹配项，显示"无"。</blockquote>
+        <table>
+            <tr>
+                <th style="width:60px">序号</th>
+                <th style="width:100px">引脚编号</th>
+                <th style="width:120px">引脚名称</th>
+                <th>用户填写的复用功能</th>
+                <th>该引脚支持的所有复用功能</th>
+            </tr>
+            {不匹配项详情}
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>3. 供电电源审查结果</h2>
+
+        <h3>3.1 电源域滤波电容审查</h3>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {电源域滤波电容审查}
+        </table>
+
+        <h3>3.2 电源设计附加审查</h3>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {电源设计附加审查}
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>4. 复位电路审查结果</h2>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {复位电路审查}
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>5. 调试口电路审查结果</h2>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {调试口电路审查}
+        </table>
+
+        <h4>附加检查</h4>
+        <table>
+            <tr>
+                <th>检查项</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {调试口附加检查}
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>6. 外部晶振电路审查结果</h2>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {外部晶振电路审查}
+        </table>
+
+        <h4>晶振电路附加检查</h4>
+        <table>
+            <tr>
+                <th>检查项</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {晶振电路附加检查}
+        </table>
+
+        <div class="section-divider"></div>
+
+        <h2>7. GPIO审查结果</h2>
+        <table>
+            <tr>
+                <th>审查项编号</th>
+                <th>审查项</th>
+                <th>要求</th>
+                <th>实际设计</th>
+                <th style="width:100px">审查结果</th>
+            </tr>
+            {GPIO审查}
+        </table>
+
+        <h4>GPIO审查详情</h4>
+        {GPIO审查详情}
+
+        <div class="section-divider"></div>
+
+        <h2>8. 外设电路审查结果</h2>
+        {外设电路审查}
+
+        <div class="section-divider"></div>
+
+        <h2>9. 其余审查结果</h2>
+        {其余审查结果}
+
+        <div class="section-divider"></div>
+
+        <h2>10. 审查结论</h2>
+
+        <h3>10.1 统计汇总</h3>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="number" style="color:#0f9d58">{通过数}</div>
+                <div class="label">通过</div>
+            </div>
+            <div class="summary-card">
+                <div class="number" style="color:#ea4335">{不通过数}</div>
+                <div class="label">不通过</div>
+            </div>
+            <div class="summary-card">
+                <div class="number" style="color:#f9ab00">{需客户确认数}</div>
+                <div class="label">需客户确认</div>
+            </div>
+            <div class="summary-card">
+                <div class="number" style="color:#9aa0a6">{不适用数}</div>
+                <div class="label">不适用</div>
+            </div>
+            <div class="summary-card" style="background:#1a73e8; color:#fff;">
+                <div class="number" style="color:#fff">{合计数}</div>
+                <div class="label" style="color:#fff">合计</div>
+            </div>
+        </div>
+
+        <h3>10.2 不合格项汇总</h3>
+        <table>
+            <tr>
+                <th style="width:60px">序号</th>
+                <th>审查项编号</th>
+                <th>所属模块</th>
+                <th>审查项</th>
+                <th>问题描述</th>
+                <th>建议措施</th>
+            </tr>
+            {不合格项汇总}
+        </table>
+
+        <h3>10.3 严重警告项</h3>
+        <table>
+            <tr>
+                <th style="width:60px">序号</th>
+                <th>审查项编号</th>
+                <th>所属模块</th>
+                <th>问题描述</th>
+                <th style="width:100px">风险等级</th>
+            </tr>
+            {严重警告项}
+        </table>
+
+        <h3>10.4 设计意见</h3>
+        <div class="info-box">
+            {设计意见}
+        </div>
+
+        <h3>10.5 总体评价</h3>
+        <div class="info-box">
+            {总体评价}
+        </div>
+
+    </div>
+</body>
+</html>
